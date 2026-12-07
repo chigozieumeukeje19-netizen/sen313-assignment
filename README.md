@@ -91,17 +91,19 @@ Reading both stops the comparison from being skewed either way. FlatList gets on
 
 | Platform | List | Mount, first frame (ms) | Mount, JS idle (ms) | UI FPS, fast scroll | JS FPS, fast scroll |
 | --- | --- | --- | --- | --- | --- |
-| iOS | ScrollView | 503 (runs: 453, 517, 503, 420) | 503 (same as first frame) | | |
-| iOS | FlatList | 15 (runs: 8, 15, 30) | 15 (same as first frame) | | |
+| iOS | ScrollView | 420 to 517 (runs: 453, 517, 503, 420, 486) | same as first frame | 60 | 60 |
+| iOS | FlatList | 8 to 70 (runs: 8, 15, 30, 70) | same as first frame | 60 | 53 (lowest seen) |
 | Android | ScrollView | | | | |
 | Android | FlatList | | | | |
 
 Device and OS used: iOS rows from an iPhone 15 Plus, iOS 27.2.1, running in Expo Go. Android: ____________________
 Build mode (dev or release): dev (Expo Go)
 
-> **TODO (you):** fill in the two FPS columns for iOS. Fling the list hard with your finger and read the lowest UI and JS values. Fast scrolling couldn't be driven through iPhone Mirroring: the mirror only scrolls a few rows at a time. While the ScrollView remounted, the UI thread dipped to 45 FPS. At rest both threads sat at 58 to 60 FPS.
+FPS values come from a screen recording of hard finger flings, read frame by frame. The JS figure is the lowest value seen in those frames.
 
-**What the numbers show** (write after measuring): ____________________
+**What the numbers show (iOS so far):** both lists kept the UI thread at 60 FPS during fast flings, so scroll smoothness alone can't separate them. ScrollView's scroll is handled by the native scroll view on the main thread, and every row is already built, so it barely uses the JS thread while you scroll. The difference shows in mount time. ScrollView spends roughly 420 to 520 ms building all 1,000 rows before anything appears. FlatList is on screen in 8 to 70 ms because it only builds the rows near the viewport. FlatList pays for that later: it renders new rows on the JS thread as you scroll, which is why its JS rate dipped to 53 FPS while ScrollView's stayed at 60.
+
+Android: ____________________ (TODO, add once the emulator runs are done)
 
 ### Screenshots
 
@@ -109,7 +111,8 @@ Build mode (dev or release): dev (Expo Go)
 
 | | ScrollView | FlatList |
 | --- | --- | --- |
-| iOS | <img src="screenshots/task1-ios-scrollview.jpg" width="220"> | <img src="screenshots/task1-ios-flatlist.jpg" width="220"> |
+| iOS, after mount | <img src="screenshots/task1-ios-scrollview.jpg" width="220"> | <img src="screenshots/task1-ios-flatlist.jpg" width="220"> |
+| iOS, fast scroll (frames from the screen recording) | <img src="screenshots/task1-ios-scrollview-fastscroll.jpg" width="220"> | <img src="screenshots/task1-ios-flatlist-fastscroll.jpg" width="220"> |
 | Android | TODO `screenshots/task1-android-scrollview.png` | TODO `screenshots/task1-android-flatlist.png` |
 
 ---
@@ -272,7 +275,8 @@ iOS:
 ## Your checklist before submitting
 
 - [x] Task 1 iOS mount times
-- [ ] Task 1 iOS FPS while flinging, plus all Android rows
+- [x] Task 1 iOS FPS while flinging
+- [ ] Task 1 Android rows
 - [x] Task 1 iOS screenshots (2)
 - [ ] Task 1 Android screenshots (2) with the Perf Monitor showing
 - [x] Task 2 iOS screenshot
