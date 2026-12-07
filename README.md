@@ -7,7 +7,7 @@ One Expo app, four tasks. The home screen lists the tasks and each one opens on 
 
 Built on Expo SDK 58, React Native 0.88.1 and TypeScript (strict). Every screen keeps the class layout: imports at the top, one `export default function`, then `StyleSheet.create` at the bottom.
 
-> **You still need to fill in:** the Task 1 results table and the screenshots marked **TODO** below. Every number and picture has to come from your own simulator or emulator runs. Nothing here is made up.
+> **Status:** iOS mount times and iOS screenshots are in, taken on a real iPhone through Expo Go. Still to do: the FPS columns, every Android number and screenshot, and anything else marked **TODO**. Nothing here is made up.
 
 ---
 
@@ -91,13 +91,15 @@ Reading both stops the comparison from being skewed either way. FlatList gets on
 
 | Platform | List | Mount, first frame (ms) | Mount, JS idle (ms) | UI FPS, fast scroll | JS FPS, fast scroll |
 | --- | --- | --- | --- | --- | --- |
-| iOS | ScrollView | | | | |
-| iOS | FlatList | | | | |
+| iOS | ScrollView | 503 (runs: 453, 517, 503, 420) | 503 (same as first frame) | | |
+| iOS | FlatList | 15 (runs: 8, 15, 30) | 15 (same as first frame) | | |
 | Android | ScrollView | | | | |
 | Android | FlatList | | | | |
 
-Device and OS used: ____________________
-Build mode (dev or release): ____________________
+Device and OS used: iOS rows from an iPhone 15 Plus, iOS 27.2.1, running in Expo Go. Android: ____________________
+Build mode (dev or release): dev (Expo Go)
+
+> **TODO (you):** fill in the two FPS columns for iOS. Fling the list hard with your finger and read the lowest UI and JS values. Fast scrolling couldn't be driven through iPhone Mirroring: the mirror only scrolls a few rows at a time. While the ScrollView remounted, the UI thread dipped to 45 FPS. At rest both threads sat at 58 to 60 FPS.
 
 **What the numbers show** (write after measuring): ____________________
 
@@ -107,8 +109,8 @@ Build mode (dev or release): ____________________
 
 | | ScrollView | FlatList |
 | --- | --- | --- |
-| iOS | `screenshots/task1-ios-scrollview.png` | `screenshots/task1-ios-flatlist.png` |
-| Android | `screenshots/task1-android-scrollview.png` | `screenshots/task1-android-flatlist.png` |
+| iOS | <img src="screenshots/task1-ios-scrollview.jpg" width="220"> | <img src="screenshots/task1-ios-flatlist.jpg" width="220"> |
+| Android | TODO `screenshots/task1-android-scrollview.png` | TODO `screenshots/task1-android-flatlist.png` |
 
 ---
 
@@ -129,7 +131,11 @@ Inside the body, rows use `flexDirection: "row"` with `gap`, and the two cards i
 
 The colors on this screen are the midsemester design's own (`MID` in `task-2.tsx`), not the lab theme, because the task is to recreate that screen.
 
-> **TODO (you):** add `screenshots/task2-ios.png` and `screenshots/task2-android.png`. Scroll the body once for each so it's clear the footer stays put.
+iOS, with the body scrolled and the footer still in place:
+
+<img src="screenshots/task2-ios.jpg" width="220">
+
+> **TODO (you):** add `screenshots/task2-android.png`.
 
 ---
 
@@ -150,7 +156,11 @@ One card, with the correct shadow props for each platform. This follows the curr
 
 **Proof on screen.** The top of the screen prints the branch running on that device, for example `iOS branch: shadowColor, shadowOffset, shadowOpacity, shadowRadius` or `Android API 35 branch: elevation + shadowColor`, along with `Platform.OS` and `Platform.Version`. Every screenshot therefore shows which branch produced the shadow.
 
-> **TODO (you):** add `screenshots/task3-ios.png` and `screenshots/task3-android.png`. Make sure the branch note is visible in both.
+iOS, showing `iOS branch: shadowColor, shadowOffset, shadowOpacity, shadowRadius` on iOS 27.2.1:
+
+<img src="screenshots/task3-ios.jpg" width="220">
+
+> **TODO (you):** add `screenshots/task3-android.png` with the branch note visible.
 
 ---
 
@@ -251,15 +261,24 @@ const styles = StyleSheet.create({
 
 The screens look exactly the same as before. The difference is that a color, gap or font size now changes in one place.
 
-> **TODO (you):** add `screenshots/task4-ios.png` and `screenshots/task4-android.png`.
+iOS:
+
+<img src="screenshots/task4-ios.jpg" width="220"> <img src="screenshots/task4-ios-2.jpg" width="220">
+
+> **TODO (you):** add `screenshots/task4-android.png`.
 
 ---
 
 ## Your checklist before submitting
 
-- [ ] Task 1 results table filled in on iOS and Android, plus device and build mode
-- [ ] Task 1 screenshots (4) with the Perf Monitor showing
-- [ ] Task 2 screenshots (2), with the body scrolled
-- [ ] Task 3 screenshots (2) with the branch note visible
-- [ ] Task 4 screenshots (2)
+- [x] Task 1 iOS mount times
+- [ ] Task 1 iOS FPS while flinging, plus all Android rows
+- [x] Task 1 iOS screenshots (2)
+- [ ] Task 1 Android screenshots (2) with the Perf Monitor showing
+- [x] Task 2 iOS screenshot
+- [ ] Task 2 Android screenshot
+- [x] Task 3 iOS screenshot
+- [ ] Task 3 Android screenshot
+- [x] Task 4 iOS screenshots
+- [ ] Task 4 Android screenshot
 - [ ] `npm run typecheck` passes
